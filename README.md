@@ -1,69 +1,71 @@
-# Task Manager (Vanilla)
+# Task Manager (Vanilla JS) — v1.0
 
-Client-side task manager built with **Vanilla HTML, CSS, and JavaScript**. It focuses on task time tracking, status workflow management, theme switching, and offline-first browser storage using **IndexedDB** and **Web Storage** (`localStorage` & `sessionStorage`) — with zero frameworks or build tools.
+A responsive, offline-first task manager built with pure **HTML, CSS, and Vanilla JavaScript (ES Modules)**—no frameworks or build tools. Tasks persist locally via **IndexedDB**, while theme and session state use **Web Storage**.
 
-> **Status:** In Progress (initial project setup)
+> **Status:** `v1.0` complete (core CRUD, timers, views, and persistence).
 
-## Planned Features (v1)
+## Features
 
-- **Task Management:** Create, edit, and delete tasks with title, description, and target duration.
-- **Status Workflow & Filtering:** Filter tasks with live counters using status pills:
-  - `Todo`
-  - `In Progress`
-  - `Paused`
-  - `Stopped`
-  - `Completed`
-- **Built-in Task Timers:** Countdown tracking with `Start`, `Pause`, `Resume`, `Stop`, and `Complete` controls using timestamp-based calculations (`startedAt`) paired with `setTimeout` / `setInterval` for background-tab accuracy.
-- **Session-Aware Pause Rule:** Closing the browser/tab while a task is `Paused` automatically transitions it to `Stopped` on the next visit (detected via `sessionStorage`), while preserving `Paused` state across page refreshes.
-- **Dark & Light Themes:** Dark mode by default with a Light mode toggle persisted in `localStorage`.
-- **Navigation Views:** Collapsible sidebar (`aside`) with:
-  - **Tasks** — main list, status pills, and `+ New Task` action
-  - **Overview** — daily completed count, total tracked time, and remaining tasks
-  - **Focus Timer** — distraction-free view for the active task
-  - **Settings** — data reset (and planned JSON export/import)
+- **Task CRUD:** Create, edit, delete tasks, and clear all data from Settings.
+- **Status Workflow:** Manage tasks across five states: `Todo`, `In Progress`, `Paused`, `Stopped`, and `Completed`.
+- **Timestamp-Based Countdown Timer:** Uses `setTimeout` for exact completion and `setInterval` with `Date.now()` deltas for drift-free UI updates, even in background tabs. Running timers automatically resume after a page refresh.
+- **Session Persistence Rule:** Tracked via `sessionStorage`. Refreshing keeps `Paused` tasks paused; closing the tab/session and reopening converts any `Paused` tasks to `Stopped`.
+- **Views & Filtering:**
+  - **Tasks:** Filterable list using status pills with live counters.
+  - **Overview:** Completed today, total tracked time, and pending `Todo` count.
+  - **Focus Timer:** Dedicated view for the active (`In Progress` or `Paused`) task.
+  - **Settings:** One-click data reset (clears all IndexedDB tasks and stops active timers).
+- **Theming & Responsive UI:** Dark mode by default with a Light mode toggle (persisted in `localStorage`) built on CSS custom properties. Responsive Sidebar + Header + Main layout with a native `<dialog>` modal and HTML escaping against XSS.
 
-## Tech Stack & Browser APIs
+## Tech Stack
 
-- **Markup & Styling:** HTML5, CSS3 (CSS Custom Properties, Grid, Flexbox)
-- **Logic:** Vanilla JavaScript (ES6+)
-- **Persistence:** `IndexedDB` (tasks store indexed by `status`)
-- **Preferences & Session State:** `localStorage` (theme preference) & `sessionStorage` (active session flag)
+- **HTML5:** Semantic layout and native `<dialog>` modal
+- **CSS3:** Custom properties (theming), Grid, and Flexbox
+- **JavaScript (ES2022+):** Native ES Modules (`type="module"`), Promise-wrapped async layer
+- **IndexedDB:** Local task storage (`task-manager-db`)
+- **Web Storage API:** `localStorage` (theme preference) & `sessionStorage` (active session flag)
 
-## Planned Project Structure
+## Project Structure
 
 ```text
 task-manager-vanilla/
-├── index.html
 ├── css/
-│   ├── variables.css    # Theme colors (Dark/Light) and spacing tokens
-│   ├── layout.css       # Header, sidebar (aside), and main grid layout
-│   └── components.css   # Status pills, task cards, buttons, and modal
-└── js/
-    ├── db.js            # IndexedDB wrapper (CRUD operations)
-    ├── storage.js       # localStorage and sessionStorage helpers
-    ├── timer.js         # Timestamp-based timer and timeout handling
-    └── app.js           # DOM rendering and event wiring
+│   ├── components.css   # Pills, badges, task cards, buttons, and modal styles
+│   ├── layout.css       # App shell, sidebar, header, and responsive breakpoints
+│   └── variables.css    # Dark & light theme CSS custom properties
+├── js/
+│   ├── app.js           # DOM wiring, event delegation, views, and state sync
+│   ├── db.js            # Promise-based IndexedDB CRUD wrapper & pause cleanup
+│   ├── storage.js       # localStorage (theme) & sessionStorage (session) helpers
+│   └── timer.js         # Drift-free countdown timer module (Map-tracked)
+├── index.html           # Semantic shell, views, and task modal markup
+└── README.md
 ```
+
+## IndexedDB Schema
+
+- **Database:** `task-manager-db` (version `1`)
+- **Object Store:** `tasks` (`keyPath: "id"`, `autoIncrement: true`)
+- **Index:** `status` (`unique: false`)
+- **Fields:** `id`, `title`, `description`, `durationSeconds`, `remainingSeconds`, `status`, `startedAt`, `completedAt`, `createdAt`, `updatedAt`
 
 ## Getting Started
 
-No build step or package installation is required.
+> Because `index.html` loads `js/app.js` as an ES module (`type="module"`), serve the project over HTTP rather than opening `index.html` directly via `file://`.
 
 ```bash
 git clone [https://github.com/benrisma133/task-manager-vanilla.git](https://github.com/benrisma133/task-manager-vanilla.git)
 cd task-manager-vanilla
 ```
 
-Open `index.html` directly in a browser, or run it with VS Code **Live Server** (recommended while working with `IndexedDB` and ES modules).
+Then run any static server:
+
+- **VS Code:** Open the folder and click **Go Live** (Live Server extension).
+- **Python:** `python -m http.server 8000` then open `http://localhost:8000`.
 
 ## Roadmap
 
-1. **v1 (This Repository):** Core task manager with Vanilla HTML/CSS/JS, timers, `IndexedDB`, and Web Storage.
-2. **Enhancements:** Search, tags, sorting, and JSON export/import.
-3. **Full-Stack Iteration:** Connect to a local `ASP.NET Core` + `EF Core` + `SQL Server` backend via `fetch`.
-4. **TypeScript Migration:** Rebuilt as `task-manager-ts`.
-5. **Tailwind CSS Iteration:** Rebuilt as `task-manager-tailwind`.
-
-## Author
-
-Ismail — [@benrisma133](https://github.com/benrisma133)
+- [x] **v1.0:** Semantic UI, Dark/Light themes, IndexedDB repository, Web Storage session rule, countdown timer, multi-view shell
+- [ ] **v1.1:** Search, sorting, JSON Export/Import, and timer completion notifications
+- [ ] **v2.0:** Refactor frontend to **TypeScript** and **Tailwind CSS**
+- [ ] **v3.0:** Full-stack backend integration with **ASP.NET Core**
