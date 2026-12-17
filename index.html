@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo">Task Manager</span>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Main navigation">
+        <button type="button" class="nav-item is-active" data-view="tasks">
+          Tasks
+        </button>
+        <button type="button" class="nav-item" data-view="overview">
+          Overview
+        </button>
+        <button type="button" class="nav-item" data-view="focus">
+          Focus Timer
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <button type="button" class="nav-item" data-view="settings">
+          Settings
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area (Header + Content) -->
+    <div class="app__content">
+      <header class="header">
+        <div class="header__left">
+          <button
+            type="button"
+            class="btn btn--ghost header__menu-btn"
+            id="menu-toggle"
+            aria-label="Toggle sidebar"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+          <h1 class="header__title" id="page-title">Tasks</h1>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn--ghost"
+          id="theme-toggle"
+          aria-label="Switch color theme"
+        >
+          Light Mode
+        </button>
+      </header>
+
+      <main class="main">
+        <!-- View 1: Tasks -->
+        <section class="view" id="view-tasks" data-view-panel="tasks">
+          <div class="toolbar">
+            <div class="pills" role="group" aria-label="Filter tasks by status">
+              <button type="button" class="pill is-active" data-status="all">
+                All <span class="pill__count" data-count="all">0</span>
+              </button>
+              <button type="button" class="pill" data-status="todo">
+                Todo <span class="pill__count" data-count="todo">0</span>
+              </button>
+              <button type="button" class="pill" data-status="in_progress">
+                In Progress <span class="pill__count" data-count="in_progress">0</span>
+              </button>
+              <button type="button" class="pill" data-status="paused">
+                Paused <span class="pill__count" data-count="paused">0</span>
+              </button>
+              <button type="button" class="pill" data-status="stopped">
+                Stopped <span class="pill__count" data-count="stopped">0</span>
+              </button>
+              <button type="button" class="pill" data-status="completed">
+                Completed <span class="pill__count" data-count="completed">0</span>
+              </button>
+            </div>
+
+            <button type="button" class="btn btn--primary" id="new-task-btn">
+              + New Task
+            </button>
+          </div>
+
+          <div class="task-list" id="task-list">
+            <!-- Task cards will be rendered here by JavaScript -->
+          </div>
+
+          <p class="empty-state" id="empty-state">
+            No tasks here yet. Click "+ New Task" to create one.
+          </p>
+        </section>
+
+        <!-- View 2: Overview -->
+        <section class="view" id="view-overview" data-view-panel="overview" hidden>
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-card__label">Completed Today</span>
+              <strong class="stat-card__value" id="stat-completed">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-card__label">Time Tracked</span>
+              <strong class="stat-card__value" id="stat-time">00:00</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-card__label">Remaining (Todo)</span>
+              <strong class="stat-card__value" id="stat-todo">0</strong>
+            </article>
+          </div>
+        </section>
+
+        <!-- View 3: Focus Timer -->
+        <section class="view" id="view-focus" data-view-panel="focus" hidden>
+          <div class="focus-panel" id="focus-panel">
+            <p class="empty-state">
+              No active task. Start a task from the Tasks view to focus on it.
+            </p>
+          </div>
+        </section>
+
+        <!-- View 4: Settings -->
+        <section class="view" id="view-settings" data-view-panel="settings" hidden>
+          <div class="settings-card">
+            <h2>Data Management</h2>
+            <p>All tasks are stored locally in your browser using IndexedDB.</p>
+            <button type="button" class="btn btn--danger" id="clear-data-btn">
+              Clear All Tasks
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Task Dialog -->
+  <dialog class="modal" id="task-modal">
+    <form class="form" id="task-form">
+      <div class="modal__header">
+        <h2 id="modal-title">New Task</h2>
+      </div>
+
+      <input type="hidden" id="task-id" />
+
+      <div class="form__group">
+        <label for="task-title">Title</label>
+        <input
+          type="text"
+          id="task-title"
+          name="title"
+          placeholder="e.g. Build IndexedDB wrapper"
+          required
+        />
+      </div>
+
+      <div class="form__group">
+        <label for="task-description">Description</label>
+        <textarea
+          id="task-description"
+          name="description"
+          rows="3"
+          placeholder="Optional notes..."
+        ></textarea>
+      </div>
+
+      <div class="form__row">
+        <div class="form__group">
+          <label for="task-minutes">Minutes</label>
+          <input type="number" id="task-minutes" name="minutes" min="0" value="25" required />
+        </div>
+        <div class="form__group">
+          <label for="task-seconds">Seconds</label>
+          <input type="number" id="task-seconds" name="seconds" min="0" max="59" value="0" required />
+        </div>
+      </div>
+
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="cancel-task-btn">Cancel</button>
+        <button type="submit" class="btn btn--primary" id="save-task-btn">Save Task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
