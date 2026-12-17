@@ -1,0 +1,84 @@
+/* Dark Mode (default) */
+:root {
+  /* Colors */
+  --bg-main: #0f172a;
+  --bg-surface: #1e293b;
+  --bg-hover: #273549;
+  --border: #334155;
+
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-text: #ffffff;
+
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+
+  /* Status colors (text/dot + soft background) */
+  --status-todo: #94a3b8;
+  --status-todo-bg: rgba(148, 163, 184, 0.14);
+
+  --status-in-progress: #3b82f6;
+  --status-in-progress-bg: rgba(59, 130, 246, 0.15);
+
+  --status-paused: #f59e0b;
+  --status-paused-bg: rgba(245, 158, 11, 0.15);
+
+  --status-stopped: #ef4444;
+  --status-stopped-bg: rgba(239, 68, 68, 0.15);
+
+  --status-completed: #10b981;
+  --status-completed-bg: rgba(16, 185, 129, 0.15);
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --header-height: 64px;
+
+  /* Spacing */
+  --space-1: 0.25rem;  /* 4px  */
+  --space-2: 0.5rem;   /* 8px  */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+
+  /* Radius, Shadow, Transition */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 9999px;
+
+  --shadow-modal: 0 20px 40px rgba(0, 0, 0, 0.45);
+  --transition: 150ms ease;
+}
+
+/* Light Mode overrides */
+[data-theme="light"] {
+  --bg-main: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-hover: #f1f5f9;
+  --border: #e2e8f0;
+
+  --text-primary: #0f172a;
+  --text-muted: #64748b;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+
+  /* Slightly darker text shades for better contrast on white */
+  --status-todo: #64748b;
+  --status-paused: #d97706;
+  --status-completed: #059669;
+
+  --shadow-modal: 0 20px 40px rgba(15, 23, 42, 0.14);
+}
