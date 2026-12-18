@@ -27,6 +27,9 @@
         <button type="button" class="nav-item" data-view="focus">
           Focus Timer
         </button>
+        <button type="button" class="nav-item" data-view="guide">
+          Guide
+        </button>
       </nav>
 
       <div class="sidebar__footer">
@@ -127,6 +130,133 @@
               No active task. Start a task from the Tasks view to focus on it.
             </p>
           </div>
+        </section>
+
+        <section class="view" id="view-guide" data-view-panel="guide" hidden>
+          <div class="guide-intro">
+            <h2>Task Status Guide</h2>
+            <p>
+              Every task moves through a clear set of statuses so you always
+              know what is waiting, what is running, and what is finished.
+              Here is how each status works.
+            </p>
+          </div>
+
+          <div class="guide-list">
+            <details class="guide-card todo">
+              <summary class="guide-card__header">
+                <h3>Todo</h3>
+                <span class="badge badge--todo">Todo</span>
+              </summary>
+              <div class="guide-card__body">
+                <p>
+                  A newly created task that has not been started yet.
+                  Its full duration is still remaining,
+                  and it is counted under Todo tasks in Overview.
+                </p>
+                <p class="guide-card__actions">
+                  <strong>Available actions:</strong> Start, Edit, and Delete.
+                </p>
+              </div>
+            </details>
+
+            <details class="guide-card in-progress">
+              <summary class="guide-card__header">
+                <h3>In Progress</h3>
+                <span class="badge badge--in_progress">In Progress</span>
+              </summary>
+              <div class="guide-card__body">
+                <p>
+                  A task whose countdown timer is actively running right now.
+                  It takes top priority in the Focus Timer view,
+                  keeps tracking elapsed time if you refresh the page,
+                  and automatically becomes Completed when the timer hits zero.
+                </p>
+                <p class="guide-card__actions">
+                  <strong>Available actions:</strong> Pause, Stop, Complete, Edit, and Delete.
+                </p>
+              </div>
+            </details>
+
+            <details class="guide-card paused">
+              <summary class="guide-card__header">
+                <h3>Paused</h3>
+                <span class="badge badge--paused">Paused</span>
+              </summary>
+              <div class="guide-card__body">
+                <p>
+                  A task whose timer is temporarily stopped with its remaining time saved.
+                  It appears in the Focus Timer view only when no task is In Progress,
+                  and if you close the tab or browser and come back later,
+                  it automatically moves to Stopped.
+                </p>
+                <p class="guide-card__actions">
+                  <strong>Available actions:</strong> Resume, Stop, Complete, Edit, and Delete.
+                </p>
+              </div>
+            </details>
+
+            <details class="guide-card stopped">
+              <summary class="guide-card__header">
+                <h3>Stopped</h3>
+                <span class="badge badge--stopped">Stopped</span>
+              </summary>
+              <div class="guide-card__body">
+                <p>
+                  A task that was stopped manually or automatically changed from Paused
+                  after a new browser session started.
+                  Its remaining time stays saved, so clicking Start picks up where you left off.
+                </p>
+                <p class="guide-card__actions">
+                  <strong>Available actions:</strong> Start, Complete, Edit, and Delete.
+                </p>
+              </div>
+            </details>
+
+            <details class="guide-card completed">
+              <summary class="guide-card__header">
+                <h3>Completed</h3>
+                <span class="badge badge--completed">Completed</span>
+              </summary>
+              <div class="guide-card__body">
+                <p>
+                  A finished task — either marked Complete manually or completed when its timer reached zero.
+                  Its remaining time is set to zero, it can no longer be edited,
+                  and if finished today it is counted under Completed Today in Overview.
+                </p>
+                <p class="guide-card__actions">
+                  <strong>Available actions:</strong> Delete.
+                </p>
+              </div>
+            </details>
+
+            <details class="guide-card sessions">
+              <summary class="guide-card__header">
+                <h3>Timers &amp; Sessions</h3>
+              </summary>
+              <div class="guide-card__body">
+                <p>
+                  Your tasks are saved locally in your browser database (IndexedDB),
+                  and your theme preference stays saved across visits.
+                  Refreshing the page keeps running timers accurate using timestamps,
+                  while closing and reopening the app ends the current session
+                  and turns any Paused task into Stopped.
+                </p>
+              </div>
+            </details>
+          </div>
+
+        </section>
+
+
+        <!-- View 4: Settings -->
+        <section class="view" id="view-settings" data-view-panel="settings" hidden>
+          <div class="settings-card">
+            <h2>Data Management</h2>
+              Available actions: Start, Edit, and Delete.
+            </p>
+          </div>
+
         </section>
 
         <!-- View 4: Settings -->

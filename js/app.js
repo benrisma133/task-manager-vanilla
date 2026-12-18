@@ -27,7 +27,9 @@ const VIEW_TITLES = {
   overview: "Overview",
   focus: "Focus Timer",
   settings: "Settings",
+  guide: "Guide",
 };
+
 
 const STATUS_LABELS = {
   todo: "Todo",
