@@ -43,7 +43,9 @@ const state = {
   tasks: [],
   currentView: "tasks",
   currentFilter: "all",
+  searchQuery: "",
 };
+
 
 // DOM Elements
 const sidebar = document.getElementById("sidebar");
@@ -75,6 +77,8 @@ const taskDescInput = document.getElementById("task-description");
 const taskMinutesInput = document.getElementById("task-minutes");
 const taskSecondsInput = document.getElementById("task-seconds");
 const cancelTaskBtn = document.getElementById("cancel-task-btn");
+const taskSearch = document.getElementById("task-search");
+
 
 // Helpers
 function escapeHtml(value) {
@@ -213,11 +217,19 @@ function renderCounts() {
 }
 
 function renderTasks() {
-  const filtered = [...state.tasks]
+    const filtered = [...state.tasks]
     .sort((a, b) => b.createdAt - a.createdAt)
-    .filter(
-      (task) => state.currentFilter === "all" || task.status === state.currentFilter
-    );
+    .filter((task) => {
+      const matchesStatus =
+        state.currentFilter === "all" || task.status === state.currentFilter;
+
+      const matchesSearch =
+        state.searchQuery === "" ||
+        task.title.toLowerCase().includes(state.searchQuery);
+
+      return matchesStatus && matchesSearch;
+    });
+
 
   emptyState.hidden = filtered.length > 0;
 
@@ -510,6 +522,12 @@ function bindEvents() {
     await clearAllTasks();
     await refreshUI();
   });
+
+    taskSearch.addEventListener("input", () => {
+    state.searchQuery = taskSearch.value.trim().toLowerCase();
+    renderTasks();
+  });
+
 }
 
 // App Entry Point
